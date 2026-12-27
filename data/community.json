@@ -1,0 +1,147 @@
+[
+  [
+    "grace",
+    "When does the grace period actually end?",
+    "Partial",
+    "A provider found a conflict between the deadline guide and the generated Rev5 table. A second question asks how maintain dates will be verified. ECR describes obligations, but teams still need a practical evidence timetable.",
+    "Use one example with an assessment start, a different completion date and the outer expiry. Show the corrective plan and the evidence expected at each point.",
+    "ECR-MFC-FMO ECR-MFC-PIG",
+    [
+      "commentary:DC_kwDORpyFmc4BNVa4",
+      "commentary:DC_kwDORpyFmc4BNhGj",
+      "community:DC_kwDOOxfoic4BOFCW",
+      "community:DC_kwDOOxfoic4BOJOp"
+    ]
+  ],
+  [
+    "reporting",
+    "What belongs in a vulnerability report after a rating changes?",
+    "Open",
+    "Separate threads ask about increasing ratings, rating history, free-text impact and the response clock. Replies clarify the current rating, but the schema name for reductions still invites incompatible encodings.",
+    "Publish a worked before-and-after report and explain which fields carry the new score, narrative impact and history. Distinguish informal workarounds from the schema contract.",
+    "VER-RPT-VDT VER-EVA-EPA",
+    [
+      "community:DC_kwDOOxfoic4BO0MK",
+      "community:DC_kwDOOxfoic4BO0_I",
+      "community:DC_kwDOOxfoic4BNJuj",
+      "community:DC_kwDOOxfoic4BN1NC",
+      "commentary:DC_kwDORpyFmc4BNNFV",
+      "commentary:DC_kwDORpyFmc4BO05j",
+      "commentary:DC_kwDORpyFmc4BNiPA",
+      "commentary:DC_kwDORpyFmc4BNimD"
+    ]
+  ],
+  [
+    "metrics",
+    "How do daily KSI metrics fit an SDR update?",
+    "Open",
+    "A Class C provider asks how rolling daily data, summary windows and record sharing fit together. The new metadata explains document versions without resolving the handoff between a refreshed record and its data feed.",
+    "Trace one metric over 30 days. Show how the daily values, a summary and a versioned reference can be checked without inventing a new submission deadline.",
+    "SDR-CSX-KMT CDS-CSO-RIS SDR-CSO-MTD",
+    [
+      "commentary:DC_kwDORpyFmc4BNt4k",
+      "commentary:DC_kwDORpyFmc4BNUsn",
+      "commentary:DC_kwDORpyFmc4BNg5p"
+    ]
+  ],
+  [
+    "reuse",
+    "How can agencies handle dozens of VDR feeds?",
+    "Open",
+    "The December meeting raised an agency portfolio with more than 80 authorizations. Other exchanges ask how to trust a historical report. A reporting obligation alone does not tell a receiving team how to process it at scale.",
+    "Give a nonbinding example of intake, deduplication, provenance, escalation and retention. Separate a possible shared service from a currently available one.",
+    "VER-RPT-PER VER-TFR-MRH",
+    [
+      "youtube:3L15d2WupLI:qa:2986615:cbe4e48a",
+      "community:DC_kwDOOxfoic4BNedL",
+      "community:DC_kwDOOxfoic4BNhTc",
+      "community:DC_kwDOOxfoic4BN9Us"
+    ]
+  ],
+  [
+    "transition",
+    "Which path is open before Rev5 closes?",
+    "Partial",
+    "Questions span sponsorship, existing Class D services, pilot admission and timing. The draft separates the application deadline from an earlier exemption request. Neither one guarantees entry into a pilot.",
+    "Show a decision tree for initial certification, existing service maintenance and pilot eligibility. Link to current notices instead of turning tentative RFC timing into a promise.",
+    "ECR-ORF-DED ECR-ORF-LAR ECR-ORF-PIG",
+    [
+      "community:DC_kwDOOxfoic4BMv9r",
+      "community:DC_kwDOOxfoic4BMwYA",
+      "community:DC_kwDOOxfoic4BMueL",
+      "community:DC_kwDOOxfoic4BMuzi",
+      "youtube:3QMv6razNDE:qa:2236416:f5d6da18",
+      "youtube:3QMv6razNDE:qa:2836242:1bb02c86",
+      "youtube:3L15d2WupLI:qa:1891478:30f96556"
+    ]
+  ],
+  [
+    "identity",
+    "What should assessors test for digital identity?",
+    "Clarified in discussion",
+    "IA-5 and IA-12 generated a follow-up after meeting commentary on assurance levels. The discussion points assessors back to the actual control and assessment scope.",
+    "Pair the control-specific guidance with one evidence example. Preserve class scope and avoid translating a speaker’s emphasis into a new exception.",
+    "IA-05 IA-12 SDR-CSF-CTF",
+    [
+      "youtube:3L15d2WupLI:qa:3179635:54a5af10",
+      "commentary:DC_kwDORpyFmc4BOD3w",
+      "commentary:DC_kwDORpyFmc4BOK9t"
+    ]
+  ],
+  [
+    "market",
+    "Does a Marketplace edit require a complete package?",
+    "Draft response",
+    "An existing provider asked about updating a service description before the full package is ready. The combined Marketplace rule separates public information from the package lifecycle. The public narrative still uses the previous ID.",
+    "Show a minimal realistic update using applicable and available data. Explain the link between the public record and the package overview.",
+    "MKT-CSO-PMI CPO-CSO-OVR",
+    [
+      "community:DC_kwDOOxfoic4BOSGk",
+      "community:DC_kwDOOxfoic4BOSOr",
+      "commentary:DC_kwDORpyFmc4BOt8a",
+      "commentary:DC_kwDORpyFmc4BO03A"
+    ]
+  ],
+  [
+    "validation",
+    "What if the migration validator rejects a valid choice?",
+    "Open",
+    "A report of an Alternative Implementation rejection prompted a discussion of schema and pilot form differences. Extra remediation fields were discussed as possible future changes.",
+    "Document known validator limitations and a support route. Keep migration-only fields distinct from the consolidated SDR rules.",
+    "SDR-CSO-FRR",
+    [
+      "vdr_discussions:DC_kwDOVfb2uM4BNWOH",
+      "vdr_discussions:DC_kwDOVfb2uM4BNbDZ",
+      "vdr_discussions:DC_kwDOVfb2uM4BNhLn",
+      "vdr_discussions:DC_kwDOVfb2uM4BM1N3",
+      "vdr_discussions:DC_kwDOVfb2uM4BM2E5"
+    ]
+  ],
+  [
+    "evidence",
+    "What evidence helps someone verify a 20x claim?",
+    "Partial",
+    "Worked-example requests, a playbook conversation and a documentation question all point to the gap between an automated result and an independently checkable claim. The unfinished designations add another uncertainty.",
+    "Show one non-prescriptive example from measured scope to result to verification. Label the phase and explain what a reviewer still checks.",
+    "FRD-DVR SDR-CSO-FRR",
+    [
+      "community:DC_kwDOOxfoic4BNP7V",
+      "community:DC_kwDOOxfoic4BNcOW",
+      "community:DC_kwDOOxfoic4BNhVR",
+      "community:D_kwDOOxfoic4Ar0o0",
+      "community:DC_kwDOOxfoic4BNEj8"
+    ]
+  ],
+  [
+    "limits",
+    "Where does informal guidance stop?",
+    "Context",
+    "December Q&A addressed recognition, assessors and the limits of equivalency. These answers describe context and future intent. They do not establish a new accreditation rule or prove a service configuration.",
+    "Retain links to the meeting and distinguish program terminology from actual control implementation.",
+    "",
+    [
+      "youtube:3L15d2WupLI:qa:2352597:b640f1b0",
+      "youtube:3L15d2WupLI:qa:2472482:5cdf6028"
+    ]
+  ]
+]

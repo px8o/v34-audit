@@ -1,0 +1,28 @@
+{
+  "name": "v34-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "refresh": "node scripts/collect.mjs",
+    "analyze": "node scripts/analyze.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "preview": "node scripts/preview.mjs",
+    "probe": "bash scripts/probe.sh"
+  },
+  "dependencies": {
+    "ajv": "8.21.0",
+    "ajv-formats": "3.0.1",
+    "linkedom": "0.18.15",
+    "marked": "18.4.4",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}
