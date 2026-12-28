@@ -1,225 +1,341 @@
-// Human-reviewed conclusions. Keep claim, evidence and follow-up together.
 export const themes = [
   [
     "marketplace",
-    "One public Marketplace record",
-    "Service lists, listing details and reporting dates move into MKT-CSO-PMI.",
-    "The draft replaces five separate entries with public, current offering information in human-readable and JSON forms. Providers can no longer infer the listing timetable from Certification Data Sharing adoption. CPO-CSO-OVR now points to the combined record. For Class A, the removed quarterly review date was already outside the profile.",
+    "What must a provider publish on the Marketplace?",
+    "Providers would keep the public page and the file that software reads up to date, even while preparing the full certification package.",
+    "Suppose a provider adds a service. A customer should be able to recognize it by the name used in the provider’s marketing materials. Under the draft, that name would go on the public page and in the corresponding JSON file. The listing has its own deadlines, even if the provider hasn’t started using Certification Data Sharing.\n\nThe new rule, MKT-CSO-PMI, covers the service list, listing details and any reporting and review dates that apply. The certification package overview points readers there. For example, the old rule about the next quarterly review date already excluded 20x Class A. Removing that rule changes the count for Classes B, C and D only.",
     "MKT-CSO-PMI CPO-CSO-OVR CDS-CSO-PUB MKT-CSO-MLR CDS-CSO-SVC CCM-OCR-NRD CCM-QTR-NRD",
     "79",
   ],
   [
     "enforcement",
-    "Six new enforcement rules",
-    "Obtain, maintain, grace and Rev5 closeout now have explicit rule IDs.",
-    "The three common ECR rules distinguish new certifications from maintenance and describe a conditional corrective action plan during grace. Three Rev5 rules address the application deadline, a separate exemption request and limited partial implementation. The new release-level adopt_by is a fourth timing concept. The draft needs to explain how that date interacts with ruleset dates.",
+    "Which deadline applies to a provider?",
+    "Six proposed rules explain when providers must meet requirements. Three of them deal specifically with Rev5 applications.",
+    "For a new certification, look for the date labeled “obtain.” For an existing certification, look for “maintain.” If a grace period applies, a provider could leave some work unfinished by supplying a corrective action plan to complete it by the end of that period.\n\nA new Rev5 applicant would need to apply by 2 p.m. Eastern on June 11, 2027. If an agency has an urgent need, the provider could ask to apply late, but the request would have to arrive before 2 p.m. Eastern on May 21. FedRAMP would decide each case individually. A separate provision would allow a provider with an assurance improvement plan to finish a small number of rules by August 27. It wouldn’t extend the application deadline.\n\nThe draft also lists March 31, 2027, for adopting the release as a whole. It doesn’t explain which date takes priority if they differ.",
     "ECR-OFC-FRO ECR-MFC-FMO ECR-MFC-PIG ECR-ORF-DED ECR-ORF-LAR ECR-ORF-PIG",
     "77 90",
   ],
   [
     "designations",
-    "155 rules carry new designations",
-    "36 Basic Administrative Rules and 119 Directly Verifiable Rules leave 50 eligible records unclassified.",
-    "The definitions and tags are present. The Security Decision Record still calls for information for each applicable rule. Finish the exceptions and independent reviewer completeness checks before telling teams to reduce evidence. SDR-CSO-FRR keeps its ID but changes its name to FedRAMP Rules Record.",
+    "Can providers submit less evidence?",
+    "The draft labels 155 rules. It still leaves questions about what providers must document and what reviewers must check.",
+    "Of 205 rules eligible for a label, 36 are Basic Administrative Rules (BAR). A provider would usually acknowledge the rule and briefly explain how it complies. Another 119 are Directly Verifiable Rules (DVR). FedRAMP can check the action itself, such as whether the provider replied to an email. The remaining 50 have neither label.\n\nThe Security Decision Record still asks providers to account for each applicable rule. Its section called FedRAMP Rules Record keeps the same ID, SDR-CSO-FRR. Until issue #67 settles the exceptions, a label alone gives teams no basis to skip a rule.",
     "FRD-BAR FRD-DVR SDR-CSO-FRR",
     "67",
   ],
   [
     "profiles",
-    "Applicability now depends on the path",
-    "One declaration ties the stakeholder to the permitted type, path and class combinations.",
-    "Flat filters can create combinations the draft never permits. A rule can belong to just the Rev5 Agency path, and an empty profiles map can describe an independent responsibility. Class overrides still apply. The six exported profiles change membership even where total counts match. Read display_order for presentation and the profile declaration for scope.",
+    "How do you tell who a rule applies to?",
+    "Two providers in the same class can follow different certification paths and have different responsibilities.",
+    "For example, a Rev5 rule can apply only to providers working through an agency. A filter that checks just “Rev5” and “Class B” could also show the rule to Class B providers on the program path.\n\nThe draft lists the permitted combinations of certification type, path and class for each role. Together, the rules for a particular type and class make up a provider profile. Some responsibilities apply regardless of profile. A class can also have its own wording or exceptions. All six sets of provider rules changed, even where the count stayed the same.",
     "FRC-APP-AFC AFC-CSO-INB",
     "89 88 91",
   ],
   [
     "data",
-    "History and cross-references moved",
-    "The site needs version-aware history and enriched data for related rules and terms.",
-    "Source rules no longer store computed related or terms lists. Enriched exports derive them and add record indexes and control mappings. Common terms stay available for lookup. The draft standardizes notes arrays, replaces corrective_actions with administrative_actions, and records history by version. CPO and SDR metadata now identify both the document and the rules version used.",
+    "Why do dates and links disappear in a preview?",
+    "The files now identify edits by release version. The website still looks for a date beside each edit.",
+    "To show when a rule changed, the site has to look up its version in the release history. To link related rules and terms, it needs the new “enriched” files, which include those connections. The standard files omit them. Common words remain in the dictionary even when the site skips automatic links.\n\nThe draft also groups notes into lists and calls actions FedRAMP may take “administrative actions.” The Certification Package Overview and Security Decision Record now distinguish the document’s own version from the rules version it follows.",
     "CPO-CSO-MTD SDR-CSO-MTD AFC-FRP-AOR VER-RPT-PER",
     "76 78 80 81 83 84 85 86",
   ],
   [
     "tooling",
-    "A separate pilot and new release tooling",
-    "The Phase 4 overlay has its own scope. The release pipeline now builds one consolidated archive.",
-    "The fork moves validation, repair, export and release verification into Bun and replaces the old hook and Python release path. Its test release predates the final 17 commits. Pilot data stays outside the public consolidated ZIP and the source tarball. Use the pinned pilot file only for confirmed participants. The initial overlay commit explicitly deferred RFC edits, so validation alone cannot establish pilot policy coverage.",
+    "What’s in the download, and what’s still a pilot?",
+    "The public download combines the main rules. Phase 4 participants have a separate file.",
+    "The tools that check the files and prepare downloads now run in Bun. They replace the earlier Python release scripts and the automatic checks that ran before a commit. The test download predates the last 17 changes reviewed here. Testing that download alone would miss those changes.\n\nNeither the main ZIP file nor the source archive includes the Phase 4 pilot. Use the reviewed pilot file only for confirmed participants. Its first revision left proposed policy edits for later, so passing the file checks doesn’t show that those proposals made it in.",
     "",
     "87",
   ],
 ];
+
 export const work = [
   [
     "67",
-    "Finish the designation policy",
-    "Classify the remaining eligible rules. Decide the evidence and assessor checks that remain for BAR and DVR, then reconcile SDR and IVV. Avoid inferring exemptions from a tag.",
+    "What must a reviewer still check?",
+    "Decide which of the 50 remaining rules need a label. For each label, specify what the provider records and what an independent reviewer verifies. The instructions for both groups need to agree.",
   ],
   [
     "77",
-    "Reconcile the adoption clocks",
-    "Explain how the March 31 draft adoption target interacts with obtain, maintain, assessment-triggered grace and absolute expiry. Check the limited Rev5 application exception separately.",
+    "Which date takes priority?",
+    "A provider may see March 31 for the release and a later assessment date for a particular rule. Explain which deadline controls, when any grace period ends and how a provider can demonstrate compliance. Treat requests to apply late for Rev5 separately.",
   ],
   [
     "91",
-    "Review the reading order",
-    "The schema verifies membership. Walk each subset as a reader, including mixed-framework lists, and put prerequisite steps before dependent ones.",
+    "Can someone follow the rules in order?",
+    "The file checks confirm that every rule appears in the list. A reviewer still needs to read each group in order, especially where shared rules and rules for one certification type appear together. Do the instructions explain each prerequisite before asking readers to use it?",
   ],
   [
     "57",
-    "Explain how to contribute",
-    "Document the accepted feedback channel and review process. Keep collaboration guidance distinct from release engineering.",
+    "How can someone suggest a change?",
+    "A contributor can find instructions for maintaining the files but still needs to know where to send a proposal, who reviews it and how to follow the decision. Document those steps together.",
   ],
 ];
+
 export const findings = [
   [
     "log-gap",
-    "The changelog stops short of the latest work",
-    "Its commit pointer is five commits behind the reviewed head, including the changelog update itself. Reconcile the SDR-CSO-FRR title, the two designation definitions and tags, and the adopt_by field. Check CDS-TRC-ACL and CDS-UTC-AGA wording edits before freezing the summary.",
+    "Which changes are missing from the release notes?",
+    "The revision named in the changelog is five commits behind the draft reviewed here. One of the five edits the changelog itself. Check that the notes cover the new name for SDR-CSO-FRR, both labels and their definitions, and the release adoption date. Also compare the wording changes in the two data sharing rules linked below.",
     "SDR-CSO-FRR FRD-BAR FRD-DVR CDS-TRC-ACL CDS-UTC-AGA",
   ],
   [
     "listing-gap",
-    "One rule gives two versions of the assessment option",
-    "MKT-IIP-DLA allows application or scheduling an initial assessment. Its removal provision names Classes B, C and D specifically. Resolve whether a Class A assessment alone qualifies and align the statement, action and release notes.",
+    "Would scheduling a Class A assessment keep a listing active?",
+    "The rule gives a provider two years from its first listing to apply or schedule an initial assessment. But the paragraph about removing listings names only Classes B, C and D. A Class A provider could reasonably reach two different conclusions. Resolve that question in the rule and the release notes.",
     "MKT-IIP-DLA",
   ],
   [
     "release-gap",
-    "The fork’s release is a rehearsal",
-    "The test ZIP and current source are different revisions. The draft uses a future update date and release flag. Keep the live manifest authoritative for current publication. Retest the final ZIP, profiles and release metadata together.",
+    "Which version did the test release use?",
+    "The test ZIP comes from an earlier revision. The newer draft has a future update date and a flag that says it’s a release. Neither tells readers what FedRAMP has published. Check the public list of downloads, then test the final ZIP, its version details and each provider file together.",
     "",
   ],
   [
     "copy-gap",
-    "Finish a wording and history pass",
-    "MKT-CSO-PMI repeats “to” in the phrase about GRC tools. The changelog explicitly flags missing update history for terminology and display-name edits. Decide which changes belong in the per-record history before consumers rely on it.",
+    "Which wording changes should appear in a rule’s history?",
+    "The changelog says some edits to terminology and names are missing from individual histories. Decide which to include so a reader can trace a changed name. The Marketplace rule also repeats “to” in the sentence about governance, risk and compliance tools.",
     "MKT-CSO-PMI AFC-FRP-CDS FRD-FCR VDR-CSO-DET VDR-CSO-RES",
   ],
 ];
+
 export const compatibility = [
   [
-    "Release generation",
+    "Can the site build the release page?",
     "Incompatible",
-    "The baseline built and verified 205 artifacts. The draft stopped at build-sources.ts line 135. Its commit string is treated as a list of release notes. The template also describes any selected checkout as released.",
+    "The site verified 205 output files with v33. With v34 it stopped at line 135. The code expects every section of the changelog to contain a list of notes, but commit holds one revision number. Even after that fix, the template would describe a local draft as a published release.",
     "build-sources.ts#L119-L140",
     2,
   ],
   [
-    "Provider exports",
+    "Can providers still download their rules?",
     "Supported",
-    "Both pinned exporters produced definitions and the six standard provider profiles. The CLI entry point and basic arguments still work. Output semantics need separate checks.",
+    "The export tools in both versions produced a definitions file and all six standard provider files with the same basic commands. This checks that the files can be made. Step 4 checks which rules belong in them.",
     "profile-export.ts",
     3,
   ],
   [
-    "Profile and path selection",
+    "Can the site identify who a rule applies to?",
     "Incompatible",
-    "The site reads flat classes, paths, types and affects. The draft supplies stakeholder and profiles. The standalone ECR reference showed Unknown for both overall applicability headings.",
+    "The old code looks for separate lists of classes, paths, types and affected groups. The draft groups them under stakeholder and profiles. In a partial build, the page for Enforcing Consolidated Rules (ECR) said “Unknown” for both 20x and Rev5.",
     "build-markdown.ts#L898-L975",
     4,
   ],
   [
-    "Display order and designations",
+    "Will the rules appear in the intended order?",
     "Missing",
-    "The generator does not consume display_order or designation. Source keys now sort alphabetically. Check mixed buckets before trusting the displayed sequence.",
+    "The file now stores rules alphabetically. The generator ignores display_order, which gives the reading order, and designation, which identifies administrative and directly verifiable rules. A page can list every rule and still put the steps in the wrong order.",
     "build-markdown.ts",
     5,
   ],
   [
-    "Related rules and terms",
+    "Will links to related rules and definitions work?",
     "Incompatible",
-    "The generator reads legacy arrays and do_not_link. The new fields live in optional enriched exports and definitions use common. Standard JSON must stay unmodified.",
+    "The site looks for links in the standard file and uses do_not_link to skip some words. The draft supplies links in separate enriched files and marks common definitions with common. Changing the standard download to put the links back would change what other software receives.",
     "build-markdown.ts#L2742-L2821",
     3,
   ],
   [
-    "History and dates",
+    "Can readers see when a rule changed?",
     "Incompatible",
-    "Standalone generation produced 436 Undated entries across top-level reference Markdown files, up from zero. Grace expiry and release adoption need separate rendering.",
+    "The partial build showed “Undated” 436 times in the main reference files, up from zero with v33. The draft gives the version of each change. The site needs to look up the date for that version and keep it separate from deadlines for providers.",
     "build-markdown.ts#L2244-L2248",
     6,
   ],
   [
-    "Notes, actions and evidence",
+    "Will readers see all the notes and evidence?",
     "Partial",
-    "Some rule arrays already work. Notifications read a singular note, action lists use corrective_actions, and notes can run into artifacts. Preserve the class-specific replacements.",
+    "The site already handles lists of notes on some rules. For notifications it still expects a single note. It also looks for the old corrective_actions field and can run notes and required evidence together in one list. A class may have its own list that replaces the general one.",
     "build-markdown.ts#L2550-L2559",
     7,
   ],
   [
-    "Search and release archive",
+    "Can readers find the right class and release?",
     "Partial",
-    "The current build has downloads and a manifest. Historical releases, distinct class titles and enriched downloads still need work. Search ranking on external services was not tested.",
+    "The current site lists downloads for the latest release. It still needs links to available past releases and enriched files. Several class pages share a title, so search results can look identical. We didn’t test how outside search engines rank them.",
     "build-sources.ts",
     8,
   ],
   [
-    "Complete draft site",
+    "Does the complete site work with the draft?",
     "Unverified",
-    "The standalone Markdown run wrote 212 files, bypassing the failed Sources step. It cannot establish that navigation, links, final HTML or every audience page are correct.",
+    "Running the Markdown generator separately produced 212 files. That test skipped the step that failed. It tells us where text is missing, but only a full build can check the finished pages, navigation and links for every audience.",
     "build.ts",
     9,
   ],
 ];
+
 export const ticketNotes = {
   "rules#57":
-    "Still open. The analysis and maintenance guides do not settle the external contribution process.",
+    "The guides explain how to maintain the files. They still leave an outside contributor guessing where to submit a suggestion and how it will be reviewed.",
   "rules#67":
-    "In progress. 155 of 205 eligible rules have BAR or DVR. Evidence reduction and assessor checks remain unsettled.",
+    "The draft labels 155 of the 205 eligible rules. The issue stays open because providers and assessors still need to know what evidence each label calls for.",
   "rules#68":
-    "Earlier v33 cleanup. Class applicability now needs to come from declarations and overrides, even when the statement omits class names.",
+    "This cleanup dates to v33. A rule can apply to a class without naming it in the statement. Check the list of permitted classes and any class exceptions.",
   "rules#74":
-    "VER-RPT-PER drops the CDS dependency. Reporting and activity summaries remain.",
+    "Providers can report without first adopting Certification Data Sharing. The draft keeps the reporting duty and the summaries of activity in VER-RPT-PER.",
   "rules#75":
-    "The removal condition names B, C and D. The main statement leaves the assessment class open. Resolve the boundary.",
+    "Scheduling an assessment is one way to keep a listing active. The paragraph on removal mentions only Classes B, C and D, leaving the Class A case unclear.",
   "rules#76":
-    "AFC-FRP-AOR replaces AFC-FRP-COR. Eight records use administrative_actions. Update the renderer and check the history omissions.",
+    "FedRAMP renamed the rule about its actions from AFC-FRP-COR to AFC-FRP-AOR. Eight records use administrative_actions. The site still needs to display those actions, and some edits are missing from the history.",
   "rules#77":
-    "Six ECR rules now cover much of the request. Reconcile adopt_by, grace triggers and enforcement before closing.",
+    "Six new rules explain deadlines and grace periods. The draft still needs to say how the release adoption date affects a provider whose next assessment falls later.",
   "rules#78":
-    "CPO-CSO-MTD and SDR-CSO-MTD identify the rules baseline and version separately from the document’s own metadata.",
+    "The Certification Package Overview and Security Decision Record now give the rules version separately. A reader can tell which rules the author used even if the document has since been revised.",
   "rules#79":
-    "MKT-CSO-PMI absorbs five entries. Check narrative references, availability and transition messaging.",
+    "Five rules about the public listing now sit under MKT-CSO-PMI. Guidance that points to the old rules needs to explain which details providers can publish before the full package is ready.",
   "rules#80":
-    "Updated entries now identify versions. Existing site rendering falls back to Undated.",
+    "The record of an edit now names its release. The current site looks for a date instead and prints “Undated.”",
   "rules#81":
-    "The source now uses notes arrays. The site still expects singular notification notes.",
+    "Notifications can now have several notes. The website still looks for one, so readers could miss instructions.",
   "rules#82":
-    "The SCN-CSO-EVA evidence text now reads “description of the change”.",
+    "The evidence requested for SCN-CSO-EVA now says “description of the change”.",
   "rules#83":
-    "Computed related and terms arrays left the source. The old site reads them directly.",
+    "The standard file no longer lists related rules and terms. The website currently reads those lists directly and will need to get them from the enriched files.",
   "rules#84":
-    "Enriched consolidated and provider exports are available. Definitions use their own standard file.",
+    "The exporter can include cross-references in the complete rules file or in a provider’s file. Definitions still come in a separate standard file.",
   "rules#85":
-    "The common flag replaces two legacy filters. Keep common definitions discoverable.",
+    "A single field called common now replaces two filters. Readers should still be able to look up a common term even when the site doesn’t automatically link it.",
   "rules#86":
-    "Legacy status, short names and optional adoption metadata were removed. Generated applicability still shows Unknown.",
+    "The draft drops older fields for status, short names and optional adoption. The site still needs to identify the audience correctly where it now prints “Unknown.”",
   "rules#87":
-    "The workflow selects test:full for main, pull requests and manual runs. This is a source review of the workflow, without a hosted run.",
+    "The workflow selects the full test suite for changes to main, pull requests and manual runs. We checked the instructions in the file. We didn’t run the workflow on GitHub.",
   "rules#88":
-    "Stored keys are alphabetical. Subset display_order carries the reading sequence. Editorial review remains under #91.",
+    "Rules are stored alphabetically. The display_order list tells the website how to present them. Issue #91 asks whether that sequence makes sense to readers.",
   "rules#89":
-    "The path-specific matrix landed. Existing site filters assume flat arrays.",
+    "The draft now says which classes go with each certification path. The site checks them separately and can show a rule to the wrong group.",
   "rules#90":
-    "info.adopt_by is present with the draft value 2027-03-31. The v34 changelog has no corresponding explanation.",
-  "rules#91": "Ordering fields exist. A logical reading pass is still open.",
+    "The draft sets March 31, 2027 as the release adoption date in info.adopt_by. Its release notes don’t explain what that means for providers.",
+  "rules#91":
+    "The files now specify an order for each group of rules. Someone still needs to read them in that order to check that each step follows from the previous one.",
   "2026#167":
-    "Partially delivered. The latest downloads, profiles and manifest exist. Check history and the draft parser.",
+    "The latest release has downloads, provider files and an index of those files. Access to earlier releases is still incomplete, and the site can’t yet read the draft changelog.",
   "2026#170":
-    "Artifact rendering exists. The narrative explanation and separation from notes still need attention.",
+    "The site lists supporting materials under “Artifacts.” The reading guide doesn’t explain the term, and some of those lists run into the preceding notes.",
   "2026#176":
-    "Provider class indexes expose downloads. Keep their links covered by regression tests.",
+    "Each provider class page now links to its downloads. Check those links again after changing how the site builds the files.",
   "2026#181":
-    "The manual deadline guide says completed. The generated Rev5 table uses the assessment start.",
+    "The guide tells providers to use the next completed assessment. The Rev5 table uses the start date. An assessment lasting several months makes that difference consequential.",
   "2026#182":
-    "Review uppercase force in guidance. Keep explanations, quotations and historical records distinct.",
+    "Capitalized words like MUST can make advice sound like a separate requirement. Check the writer’s own advice separately from quoted rules and historical text.",
   "2026#183":
-    "Test adjacent notes and artifacts under both common and class-specific rendering.",
+    "Check pages with both notes and a list of supporting documents. The site can join them into a single list, especially when one class has different requirements.",
   "2026#186":
-    "Label the phase of assessment guidance. The Rev5 page already separates initial and annual sections.",
+    "The Rev5 guide already separates initial and annual assessments. Readers need the same distinction where general guidance could apply to either phase.",
   "2026#191":
-    "Two older examples need correction now. The draft retires two more IDs in active guidance.",
+    "Two examples already point to the wrong rules in v33. Two more use IDs that the draft retires. Fix the first pair now and change the others when the rules change.",
   "2026#192":
-    "Qualify generated page titles by audience and class. Preserve navigation and existing URLs.",
+    "Several pages have identical titles in search results. Include the audience and class in titles that the site generates, while keeping current links and menus.",
+};
+
+// Tie each heading to the beginning of its source note so reordered notes keep their heading.
+export const releaseHeadings = {
+  "MKT-CSO-PMI (Public Marketplace Inform":
+    "Providers would keep one public listing in two formats",
+  "MKT-CSO-PMI incorporates the public se":
+    "What the service list and upcoming dates should include",
+  "CPO-CSO-OVR (Overview of the Cloud Ser":
+    "The package overview points to the public listing",
+  "CPO-CSO-MTD (Certification Package Ove":
+    "Which version of the rules did the author use?",
+  "MKT-IIP-DLA (Deadline for Assessment) ":
+    "How a provider can keep or restore a Marketplace listing",
+  "AFC-FRP-AOR (Explain Administrative Ac":
+    "When FedRAMP needs to explain what action it will take",
+  "VER-RPT-PER (Persistent Reporting) rem":
+    "Providers still report vulnerability activity",
+  "ECR-OFC-FRO (Follow Rules to Obtain Fe":
+    "Which dates apply to new and existing certifications?",
+  "ECR-ORF-DED (Final Deadline for Rev5 A":
+    "Permission to apply late requires an earlier request",
+  "ECR-ORF-PIG (Partial Implementation Gr":
+    "How an improvement plan can cover a few unfinished rules",
+  "VDR-CSO-DET (Vulnerability Detection E":
+    "Two vulnerability rules have new names",
+  "SCN-CSO-EVA (Evaluate Changes) correct":
+    "A correction to the description of evidence",
+  "**Breaking change for rule selection.*":
+    "Software needs a new way to select rules",
+  "Match the responsible party to `applic":
+    "Find the responsible party and the allowed classes",
+  "In the consolidated source, read `info":
+    "Combine shared rules with those for the selected framework",
+  "Apply `varies_by_class.<class>.applica":
+    "Check whether a class has an exception",
+  "Check the path even in a provider expo":
+    "A class match alone can give readers the wrong rules",
+  "**Breaking change for cross-references": "Where the cross-references went",
+  "Open `enriched/fedramp-consolidated-ru":
+    "How to find the file that includes links",
+  "On each FRR rule or KSI indicator, rea":
+    "Where to look up related rules and definitions",
+  "Matches come from statements and notes":
+    "A link to a rule doesn’t mean it applies to you",
+  "Use `info.enriched.index[id].path` as ":
+    "How to find a record inside a large file",
+  "**Reading order.** Rule IDs are stored":
+    "Why alphabetical order can put the steps out of sequence",
+  "The new optional `grace.expires` date ":
+    "Where to find the last possible day of a grace period",
+  "Definitions, rules, indicators and ind":
+    "Even a single note now comes in a list",
+  "The optional `common` flag replaces `d": "Common words stay in the glossary",
+  "Omit `notification` when there are no ":
+    "Which details a notification needs",
+  "Use object keys for identifiers. Docum":
+    "Which names, status fields and dates disappeared",
+  "The `administrative_actions` field rep":
+    "How FedRAMP’s actions differ from a provider’s corrections",
+  "Each `updated` entry now records a ver": "How to tell when a rule changed",
+  "The shared schema now accepts uppercas":
+    "Where uppercase and lowercase class letters matter",
+  "From the repository root, run `bun too":
+    "How to create files with cross-references",
+  "Validate the original source against t":
+    "How to check the source files and the generated files",
+  "Bun 1.5.0 replaces the Python release ":
+    "How the release tools build a single ZIP file",
+  "Every push runs the offline `bun run t":
+    "When the automated checks include live links",
+  "Repair commands preview proposed chang":
+    "How to preview a repair before changing the source",
+  "Generated files identify `tools/export":
+    "How to recognize a file the exporter created",
+};
+
+export const recordNotes = {
+  "AFC-CSO-NOC":
+    "Notification instructions now point to Public Marketplace Information. Each notification keeps its own list of notes.",
+  "AFC-FRP-CDS":
+    "The instructions call the actions FedRAMP takes “administrative” to distinguish them from steps a provider takes to correct a problem.",
+  "CDS-CSO-AVR":
+    "Software can now read the 30-day period directly for each class. The period was already in the text.",
+  "CDS-CSO-UTC":
+    "Each class now has a list for its notes. The draft keeps the wording of those notes.",
+  "CDS-TRC-ACL":
+    "The text changes “six months” to “6 months” and adds fields that software can read. Trust centers still need to keep access summaries for at least six months.",
+  "CDS-UTC-AGA":
+    "The sentence now makes clear that providers should give agencies access to the certification package on request. It still says SHOULD.",
+  "CPO-CSO-MTD":
+    "The overview now identifies which rules the provider followed. Its own version and update details appear separately.",
+  "CPO-CSO-OVR":
+    "Instead of listing public information and services separately, the overview points to the combined Marketplace rule. See the list for your class.",
+  "FRC-APP-MLF":
+    "The application instructions now refer to MKT-CSO-PMI for the public listing. That rule replaces MKT-CSO-MLR.",
+  "FRC-CSO-PKG":
+    "The package instructions use the full name Ongoing Certification Report for the report they already referenced.",
+  "FRD-FCR":
+    "The definition uses “administrative” for actions by FedRAMP. This helps distinguish them from a provider’s corrective actions.",
+  "MKT-IIP-DLA":
+    "Applying is now an explicit alternative to scheduling an assessment. The paragraph about removal names Classes B, C and D. The Class A case remains unclear.",
+  "SCN-CSO-EVA":
+    "The draft fixes a typo in “description of the change” and removes extra spacing. The list of questions still asks for the same information.",
+  "SDR-CSO-MTD":
+    "The Security Decision Record now identifies the rules the provider used, separately from the version and dates of the document itself.",
+  "SI-08":
+    "The guidance differs only in spacing. The wording about how to describe email protection stays the same.",
+  "VDR-TFR-MVF":
+    "The draft removes a separate exclusion for Class A. This rule belongs to Rev5, whose provider paths already limit this group to Classes B, C and D.",
+  "VER-RPT-PER":
+    "The draft drops the reference to Certification Data Sharing. Providers still have to report vulnerability activity and summarize what happened since the last report.",
 };

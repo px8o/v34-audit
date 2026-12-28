@@ -1,10 +1,10 @@
 [
   [
     "grace",
-    "When does the grace period actually end?",
+    "My assessment starts in March and ends in June. Which date counts?",
     "Partial",
-    "A provider found a conflict between the deadline guide and the generated Rev5 table. A second question asks how maintain dates will be verified. ECR describes obligations, but teams still need a practical evidence timetable.",
-    "Use one example with an assessment start, a different completion date and the outer expiry. Show the corrective plan and the evidence expected at each point.",
+    "The deadline guide says to use the next completed assessment. The Rev5 table uses the first assessment that starts after the specified date. If you use June where the table calls for March, you could plan to finish three months too late. Another provider asked how reviewers will check the deadline for keeping a certification.",
+    "Walk through that assessment with the provider. Show when a corrective action plan could apply, what evidence the reviewer would expect and the latest date allowed even if the assessment slips.",
     "ECR-MFC-FMO ECR-MFC-PIG",
     [
       "commentary:DC_kwDORpyFmc4BNVa4",
@@ -15,10 +15,10 @@
   ],
   [
     "reporting",
-    "What belongs in a vulnerability report after a rating changes?",
+    "How do I report a vulnerability that just got worse?",
     "Open",
-    "Separate threads ask about increasing ratings, rating history, free-text impact and the response clock. Replies clarify the current rating, but the schema name for reductions still invites incompatible encodings.",
-    "Publish a worked before-and-after report and explain which fields carry the new score, narrative impact and history. Distinguish informal workarounds from the schema contract.",
+    "The discussion distinguishes the current score (currentRating, from 1 to 5) from the written explanation of how an agency might be affected (potentialAgencyImpact). The field for recording changes is called painReductionEvents. Where does an increase go, and when does the time to respond start?",
+    "Show the same finding before and after a score increase. Identify the new score, the explanation, the history and the date that starts the response period. Say which parts the file format supports and which are suggestions from the discussion.",
     "VER-RPT-VDT VER-EVA-EPA",
     [
       "community:DC_kwDOOxfoic4BO0MK",
@@ -33,10 +33,10 @@
   ],
   [
     "metrics",
-    "How do daily KSI metrics fit an SDR update?",
+    "Do daily measurements mean I need a new Security Decision Record every day?",
     "Open",
-    "A Class C provider asks how rolling daily data, summary windows and record sharing fit together. The new metadata explains document versions without resolving the handoff between a refreshed record and its data feed.",
-    "Trace one metric over 30 days. Show how the daily values, a summary and a versioned reference can be checked without inventing a new submission deadline.",
+    "A Class C provider collects daily values for a Key Security Indicator and summarizes them over 30 days. The provider wants to know how to share the latest readings when the document describing them changes less often. The draft lets readers identify a document version but leaves that question open.",
+    "Follow one measure through a month. Show where a reviewer can find the daily readings, how to check the summary and which version of the record points to them. Explain what would call for an updated record before suggesting a submission schedule.",
     "SDR-CSX-KMT CDS-CSO-RIS SDR-CSO-MTD",
     [
       "commentary:DC_kwDORpyFmc4BNt4k",
@@ -46,10 +46,10 @@
   ],
   [
     "reuse",
-    "How can agencies handle dozens of VDR feeds?",
+    "How can an agency keep up with reports for more than 80 authorizations?",
     "Open",
-    "The December meeting raised an agency portfolio with more than 80 authorizations. Other exchanges ask how to trust a historical report. A reporting obligation alone does not tell a receiving team how to process it at scale.",
-    "Give a nonbinding example of intake, deduplication, provenance, escalation and retention. Separate a possible shared service from a currently available one.",
+    "That was the scale one participant described at the December meeting. A team receiving vulnerability reports from many providers needs to spot duplicates and urgent changes. Readers also asked how to verify who sent a report they find months later.",
+    "Show how one team could save the original, record the sender and period, group duplicates and route urgent findings. If a shared service is still a proposal, say so before recommending it.",
     "VER-RPT-PER VER-TFR-MRH",
     [
       "youtube:3L15d2WupLI:qa:2986615:cbe4e48a",
@@ -60,10 +60,10 @@
   ],
   [
     "transition",
-    "Which path is open before Rev5 closes?",
+    "Can I still apply under Rev5, or do I need a different path?",
     "Partial",
-    "Questions span sponsorship, existing Class D services, pilot admission and timing. The draft separates the application deadline from an earlier exemption request. Neither one guarantees entry into a pilot.",
-    "Show a decision tree for initial certification, existing service maintenance and pilot eligibility. Link to current notices instead of turning tentative RFC timing into a promise.",
+    "A new applicant looking for a sponsor, a provider maintaining a Class D service and a team hoping to join a pilot face different decisions. The draft gives separate dates for applying under Rev5 and asking to apply late. Neither date establishes who can join a pilot.",
+    "Start by asking whether the service is already certified. Give new applicants the two deadlines, point existing providers to the rules for keeping certification and send pilot applicants to the latest eligibility notice. Dates under discussion could still change.",
     "ECR-ORF-DED ECR-ORF-LAR ECR-ORF-PIG",
     [
       "community:DC_kwDOOxfoic4BMv9r",
@@ -77,10 +77,10 @@
   ],
   [
     "identity",
-    "What should assessors test for digital identity?",
+    "What should an assessor check for digital identity?",
     "Clarified in discussion",
-    "IA-5 and IA-12 generated a follow-up after meeting commentary on assurance levels. The discussion points assessors back to the actual control and assessment scope.",
-    "Pair the control-specific guidance with one evidence example. Preserve class scope and avoid translating a speaker’s emphasis into a new exception.",
+    "After a meeting about identity assurance levels, assessors asked how to interpret two controls, IA-5 and IA-12. The follow-up directs them to the wording of each control and the scope of the assessment. A speaker’s emphasis on one assurance level doesn’t change which controls apply.",
+    "Pick one control and one class. Show the exact requirement, a piece of evidence an assessor could inspect and what that evidence would establish.",
     "IA-05 IA-12 SDR-CSF-CTF",
     [
       "youtube:3L15d2WupLI:qa:3179635:54a5af10",
@@ -90,10 +90,10 @@
   ],
   [
     "market",
-    "Does a Marketplace edit require a complete package?",
+    "Can I update my Marketplace description before the package is ready?",
     "Draft response",
-    "An existing provider asked about updating a service description before the full package is ready. The combined Marketplace rule separates public information from the package lifecycle. The public narrative still uses the previous ID.",
-    "Show a minimal realistic update using applicable and available data. Explain the link between the public record and the package overview.",
+    "An existing provider wanted to change a service description while still working on the full certification package. The draft gives public information its own rule and timetable. The current guide still points to the older rule.",
+    "Show how to update the description with the information already available, then show where the certification package overview points back to the listing.",
     "MKT-CSO-PMI CPO-CSO-OVR",
     [
       "community:DC_kwDOOxfoic4BOSGk",
@@ -104,10 +104,10 @@
   ],
   [
     "validation",
-    "What if the migration validator rejects a valid choice?",
+    "Why did the migration form reject an alternative implementation?",
     "Open",
-    "A report of an Alternative Implementation rejection prompted a discussion of schema and pilot form differences. Extra remediation fields were discussed as possible future changes.",
-    "Document known validator limitations and a support route. Keep migration-only fields distinct from the consolidated SDR rules.",
+    "A provider reported that the validator rejected a choice called “Alternative Implementation.” The discussion points to differences between the pilot form and the file format it checks. Participants mentioned possible fields for reporting fixes, but those ideas are still proposals.",
+    "List the affected form versions and explain where a provider can report a rejection. Identify any fields that apply only during migration so readers don’t assume the Security Decision Record always needs them.",
     "SDR-CSO-FRR",
     [
       "vdr_discussions:DC_kwDOVfb2uM4BNWOH",
@@ -119,10 +119,10 @@
   ],
   [
     "evidence",
-    "What evidence helps someone verify a 20x claim?",
+    "How can someone check an automated 20x result?",
     "Partial",
-    "Worked-example requests, a playbook conversation and a documentation question all point to the gap between an automated result and an independently checkable claim. The unfinished designations add another uncertainty.",
-    "Show one non-prescriptive example from measured scope to result to verification. Label the phase and explain what a reviewer still checks.",
+    "Several readers asked for examples of evidence an independent reviewer could verify. A result like “100% passed” leaves out what the tool counted, what it skipped and when it ran. The proposed rule labels also leave some review duties open.",
+    "For an initial assessment, show how a reviewer could compare the systems a tool checked with the provider’s inventory and investigate anything it skipped. Identify which checks the reviewer would repeat later. Present the example as one possible method.",
     "FRD-DVR SDR-CSO-FRR",
     [
       "community:DC_kwDOOxfoic4BNP7V",
@@ -134,10 +134,10 @@
   ],
   [
     "limits",
-    "Where does informal guidance stop?",
+    "What does recognition of a service tell an agency?",
     "Context",
-    "December Q&A addressed recognition, assessors and the limits of equivalency. These answers describe context and future intent. They do not establish a new accreditation rule or prove a service configuration.",
-    "Retain links to the meeting and distinguish program terminology from actual control implementation.",
+    "The December discussion covered recognition, assessor roles and when one assessment can count toward another. Even if an agency recognizes an assessment, it still needs to know how the service it plans to use is configured.",
+    "Link to the speaker’s answer alongside the applicable control. Explain what a reviewer can verify about this particular service. Future plans mentioned in a meeting don’t establish new accreditation rules.",
     "",
     [
       "youtube:3L15d2WupLI:qa:2352597:b640f1b0",

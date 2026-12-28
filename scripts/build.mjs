@@ -13,6 +13,8 @@ import {
   findings,
   compatibility,
   ticketNotes,
+  releaseHeadings,
+  recordNotes,
 } from "../data/review.mjs";
 import editorial from "../data/editorial.mjs";
 const a = readJSON("data/audit.json"),
@@ -92,12 +94,12 @@ function page(key, body) {
     key + ".html",
     `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title} · v34 Audit</title><meta name="description" content="Independent review of the FedRAMP CR26.v34 draft, public v33 baseline and companion site."><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<title>${title} · v34 Audit</title><meta name="description" content="What FedRAMP proposes to change in v34, how it differs from v33 and what those changes mean for the 2026 website."><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="frame bar"><a class="logo" href="./"><img width="36" height="36" src="mark.svg" alt="">v34 Audit</a><nav aria-label="Main">${join(nav, ([id, label]) => `<a href="${id === "index" ? "./" : id + ".html"}" ${key === id ? 'aria-current="page"' : ""}>${label}</a>`)}</nav>
 <div class="tools"><a aria-label="Project on GitHub" title="Project on GitHub" href="${repo}"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.14c-3.18.68-3.85-1.35-3.85-1.35-.52-1.31-1.27-1.66-1.27-1.66-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.34.95.11-.74.4-1.25.73-1.54-2.53-.29-5.2-1.27-5.2-5.65 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.03 0 0 .96-.31 3.13 1.17a10.9 10.9 0 0 1 5.7 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.74.11 3.03.74.8 1.18 1.82 1.18 3.07 0 4.4-2.67 5.36-5.22 5.64.41.36.78 1.04.78 2.12v3.15c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .9Z"/></svg></a><button hidden id="theme" aria-label="Switch color theme" title="Switch color theme">${ic("sun", 20)}${ic("moon", 20)}</button></div></div></header>
 <main id="main" class="frame">${body}</main>
-<footer><div class="frame"><div><b>v34 Audit</b> · Independent research on <a href="https://px8.org/">px8.org</a><p>Unofficial, AI-assisted analysis. Draft findings can change. Verify requirements against the ${ext(manifest, "published manifest")}.</p></div><a href="#main">Back to top ↑</a></div></footer></body></html>`,
+<footer><div class="frame"><div><b>v34 Audit</b> · Independent research on <a href="https://px8.org/">px8.org</a><p>This independent review used AI. FedRAMP may change the draft. Check ${ext(manifest, "FedRAMP’s list of published files")} for the current version.</p></div><a href="#main">Back to top ↑</a></div></footer></body></html>`,
   );
 }
 const intro = (label, title, body) =>
@@ -109,6 +111,7 @@ const open = (r) =>
 const accordion = (id, title, desc, body, label, open = false) =>
   `<details id="${id}" ${open ? "open" : ""}><summary>${label}<span class="grow"><strong>${esc(title)}</strong>${desc ? `<small>${esc(desc)}</small>` : ""}</span>${ic("down")}</summary><div class="inside">${body}</div></details>`;
 const num = (i) => `<span class="num">${String(i + 1).padStart(2, "0")}</span>`;
+const paragraphs = (s) => join(s.split("\n\n"), (p) => `<p>${esc(p)}</p>`);
 const community = join(
   topics,
   ([id, title, state, question, action, ids, links], i) => {
@@ -128,38 +131,44 @@ const community = join(
       title,
       "",
       tag(state) +
-        `<p>${esc(question)}</p><p><b>Suggested response</b> · ${esc(action)}</p>${wrap(sourceLine(ids))}${wrap(refs)}`,
+        `<p>${esc(question)}</p><p><b>What would help</b></p><p>${esc(action)}</p>${wrap(sourceLine(ids))}${wrap(refs)}`,
       num(i),
     );
   },
 );
-const stats = `<div class="metrics">${metric(a.range.ahead, "Commits reviewed", "commit", "evidence.html?type=Commits")}${metric(a.changes.length, "Records changed", "file", "evidence.html?type=Records&state=Modified")}${metric(open("rules"), "Open rules issues", "issue", "evidence.html?type=Rules&state=Open")}${metric(open("2026"), "Open site issues", "web", "evidence.html?type=Site&state=Open")}</div>`;
+const stats = `<div class="metrics">${metric(a.range.ahead, "Commits reviewed", "commit", "evidence.html?type=Commits")}${metric(a.changes.length, "Records affected", "file", "evidence.html?type=Records&state=Modified")}${metric(open("rules"), "Open rules issues", "issue", "evidence.html?type=Rules&state=Open")}${metric(open("2026"), "Open site issues", "web", "evidence.html?type=Site&state=Open")}</div>`;
 const cards = join(themes, ([id, title, sub, body, ids, issues], i) =>
   accordion(
     "change-" + id,
     title,
     sub,
-    `<p>${esc(body)}</p>${wrap(sourceLine(ids) + join(issues.split(" ").filter(Boolean), (n) => issue("rules", n)))}`,
+    `${paragraphs(body)}${wrap(sourceLine(ids) + join(issues.split(" ").filter(Boolean), (n) => issue("rules", n)))}`,
     num(i),
   ),
 );
-const banner = `<div class="hero"><div><div class="eyebrow">FedRAMP consolidated rules <span class="draft">In draft</span></div><h1>Release overview</h1><p>What changed between the published <b>v33</b> rules and the <b>v34</b> draft, what still needs work, and where the 2026 site falls behind.</p><div class="stamp">${ic("time", 15)} Reviewed ${date(a.reviewed)} <span>·</span> Unofficial audit</div></div><img src="stack.svg" alt="" width="362" height="188"></div>`;
-const builds = `<section class="builds"><div class="eyebrow">Compatibility check</div><h2>2026 site build</h2>
+const countRecords = (state) =>
+  a.changes.filter((c) => c.state === state).length;
+const historyOnly = a.changes.filter(
+  (c) =>
+    c.state === "Changed" && c.fields.length === 1 && c.fields[0] === "updated",
+).length;
+const banner = `<div class="hero"><div><div class="eyebrow">FedRAMP rules <span class="draft">v34 is a draft</span></div><h1>What changes in v34?</h1><p>FedRAMP proposes to combine five rules about public service listings and set a deadline for new Rev5 applications. We tested whether the 2026 website could show those changes. It generated the pages with the published rules, <b>v33</b>, but stopped when it tried to read the <b>v34</b> release notes.</p><div class="stamp">${ic("time", 15)} Reviewed ${date(a.reviewed)} <span>·</span> Independent review</div></div><img src="stack.svg" alt="" width="362" height="188"></div>`;
+const builds = `<section class="builds"><div class="eyebrow">Local test</div><h2>Can the 2026 site use v34?</h2>
 <div class="result"><span>v33 <em>Published</em></span><b>${ic("check", 15)} Passed</b></div><div class="result"><span>v34 <em>Draft</em></span><b class="blocked">${ic("x", 15)} Blocked</b></div>
-<p>The generator treats the changelog’s <code>commit</code> field as a list. The draft build stops before it can render the site.</p>
-<a class="btn" href="plan.html">Open 2026 plan ${ic("right")}</a></section>`;
+<p>The draft includes a field called <code>commit</code> that identifies one revision. The website expects a list of release notes in its place. That mismatch stopped our local preview. The public site continued to serve v33.</p>
+<a class="btn" href="plan.html">See how to fix the build ${ic("right")}</a></section>`;
 const sources = panel(
   "sources",
-  "Source snapshot",
+  "Versions we compared",
   `<div class="surface summary-list">${join(
     [
-      ["Published", manifest, a.live],
+      ["Public download", manifest, a.live],
       ["Rules draft", fed + "rules-tmp/commit/" + a.draft, short(a.draft)],
-      ["2026 main", fed + "2026/commit/" + a.site, short(a.site)],
-      ["Baseline", fed + "rules/commit/" + a.base, short(a.base)],
+      ["Website code", fed + "2026/commit/" + a.site, short(a.site)],
+      ["v33 source", fed + "rules/commit/" + a.base, short(a.base)],
     ],
     ([label, url, value]) => `<div>${label}${ext(url, value)}</div>`,
-  )}<p>${link("evidence.html#method", "Method and coverage")}</p></div>`,
+  )}<p>${link("evidence.html#method", "How we checked the sources")}</p></div>`,
 );
 const history = existsSync("data/history.json")
   ? readJSON("data/history.json")
@@ -169,7 +178,7 @@ const since = last
   ? panel(
       "since",
       "Since the previous review",
-      `<div class="surface aside-text">Compared with ${date(last.reviewed)} · ${last.changes.length} changed inputs and linked reviews. ${ext(repo + "/blob/main/data/history.json", "Change index")}</div>`,
+      `<div class="surface aside-text">Since ${date(last.reviewed)}, we identified ${last.changes.length} changes to the sources and associated reviews. ${ext(repo + "/blob/main/data/history.json", "See the changes")}</div>`,
     )
   : "";
 const jobs = join(
@@ -186,13 +195,13 @@ page(
     stats +
     since +
     `<div class="columns"><div>
-${panel("changes", "What changed", `<div class="surface">${cards}</div>`, link("evidence.html", "Explore evidence"))}
-${panel("next", "Outstanding rules work", `<div class="jobs">${jobs}</div>`)}
-${panel("gaps", "Other review findings", `<div class="surface compact">${gaps}</div>`)}
-${panel("community", "Community questions", `<p>Ranked by impact, recurrence and evidence. Responses in discussions and meetings are commentary. A reply can clarify a question while the underlying documentation gap remains.</p><div class="surface compact">${community}</div>`, link("evidence.html?type=Community", "Sources"))}
+${panel("changes", "How the draft affects providers", `<p>The ${a.changes.length} records include definitions and guidance as well as rules. The draft adds ${countRecords("Added")} records, removes ${countRecords("Removed")} and edits ${countRecords("Changed")}. In ${historyOnly} of those edits, only the <a href="evidence.html#AFC-FRP-RQA">record’s history</a> changed. Open a question for an example and links to the rules.</p><div class="surface">${cards}</div>`, link("evidence.html?type=Records&state=Modified", "Compare records"))}
+${panel("next", "Questions the rules team still needs to settle", `<p>These four issues were still open when we checked the draft. Each link goes to the discussion in the rules repository.</p><div class="jobs">${jobs}</div>`)}
+${panel("gaps", "What to check before release", `<p>We also compared the rules with the release notes and the test download. These differences didn’t all show up in the open issues.</p><div class="surface compact">${gaps}</div>`)}
+${panel("community", "What people are asking", `<p>We grouped related comments and meeting questions. We put the ones most likely to affect someone’s next decision first, weighing how often they came up and what the sources showed. A reply can clarify a rule, but only FedRAMP can change it.</p><div class="surface compact">${community}</div>`, link("evidence.html?type=Community", "See discussions"))}
 </div><aside>${builds}
-${panel("companion", "2026 priorities", `<div class="surface aside-text"><ol><li>Fix release parsing and keep the draft isolated from publication.</li><li>Adapt profile selection, links, ordering and deadlines.</li><li>Verify the full site against both revisions.</li></ol><p>The Class A branch was merged in ${ext(fed + "2026/pull/177", "#177")}. Both visible branches still pin v33. CI fetches the rules main branch separately.</p>${link("plan.html#compatibility", "All compatibility checks")}</div>`)}
-${panel("copy", "Narrative review", `<div class="surface aside-text"><strong>${editorial.length} recommendations</strong><p>Fix two stale IDs and the assessment timing language now. Hold draft-dependent edits until release.</p>${link("editorial.html", "Review proposed edits")}</div>`)}
+${panel("companion", "What the website needs", `<div class="surface aside-text"><p>We found two branches of the website code. Both point to v33. The team <a href="evidence.html?type=Branches">already merged the Class A changes</a> in ${ext(fed + "2026/pull/177", "#177")}. The automated build fetches the latest rules separately, so we also checked which version the public site offers.</p><ol><li>Teach the site to read the new release notes and label draft previews.</li><li>Check who sees each rule, in what order and with which deadlines and links.</li><li>Build the entire site with each version and check the finished pages.</li></ol>${link("plan.html#compatibility", "Read the test results")}</div>`)}
+${panel("copy", "What editors can fix now", `<div class="surface aside-text"><strong>${editorial.length} suggested edits</strong><p>Two examples already point readers to the wrong rules. The deadline guide also tells providers to use an assessment’s end date where the Rev5 table uses its start. Editors can address those problems while v34 is still a draft.</p>${link("editorial.html", "Review the wording")}</div>`)}
 ${sources}</aside></div>`,
 );
 
@@ -208,18 +217,18 @@ const html = marked
   .replace(/<h2>/g, () => `<h2 id="step-${++step}">`);
 const checks = panel(
   "compatibility",
-  "Compatibility findings",
+  "What happened in each test",
   `<div class="surface compact">${join(compatibility, ([title, state, body, loc, n], i) => accordion("check-" + n + "-" + i, title, "", `<p>${esc(body)}</p>${wrap(ext(site("tools/scripts/" + loc), loc.split("#")[0]) + link("#step-" + n, "Step " + n))}`, tag(state, state === "Supported" ? "ok" : state === "Incompatible" ? "bad" : "warn")))}</div>`,
 );
 page(
   "plan",
   intro(
-    "Maintenance only",
-    "2026 implementation plan",
-    "A nine-step handoff for Codex in a local copy of FedRAMP/2026. Keep human-written pages untouched and verify both versions.",
+    "For website maintainers",
+    "2026 website plan",
+    'Give these nine steps to Codex in a local copy of FedRAMP/2026. They cover the code that builds the site and its downloads. The <a href="#compatibility">test results</a> explain why each change matters. Editors can review <a href="editorial.html">proposed wording</a> separately.',
   ) +
-    `<div class="actions"><div class="tabs" hidden><button data-view="formatted" aria-pressed="true">Formatted</button><button data-view="raw" aria-pressed="false">Markdown</button></div><div><button id="copy" class="btn" hidden>${ic("copy")} Copy all</button><a class="btn outline" href="2026-plan.md" download>${ic("download")} Download .md</a></div></div>
-<div class="plan-grid"><div><article id="formatted" class="surface prose">${html}</article><div id="raw" hidden><label for="markdown">Complete Markdown</label><textarea readonly id="markdown" spellcheck="false">${esc(md)}</textarea></div>${checks}</div><aside class="outline-nav"><div class="eyebrow">On this page</div>${join(sections, (name, i) => `<a href="#step-${i + 1}">${esc(name)}</a>`)}<a href="#compatibility">Compatibility findings</a></aside></div>`,
+    `<div class="actions"><div class="tabs" hidden><button data-view="formatted" aria-pressed="true">Formatted</button><button data-view="raw" aria-pressed="false">Markdown</button></div><div><button id="copy" class="btn" hidden>${ic("copy")} Copy plan</button><a class="btn outline" href="2026-plan.md" download>${ic("download")} Download .md</a></div></div>
+<div class="plan-grid"><div><article id="formatted" class="surface prose">${html}</article><div id="raw" hidden><label for="markdown">Select and copy the full plan in Markdown</label><textarea readonly id="markdown" spellcheck="false">${esc(md)}</textarea></div>${checks}</div><aside class="outline-nav"><div class="eyebrow">On this page</div>${join(sections, (name, i) => `<a href="#step-${i + 1}">${esc(name)}</a>`)}<a href="#compatibility">Test results</a></aside></div>`,
 );
 const controls = (types, states, placeholder) =>
   `<div class="filters" hidden><label>${ic("search")}<input type="search" placeholder="${placeholder}" aria-label="Search"></label>${join([types, states], (values, i) => `<select id="${i ? "state" : "type"}" aria-label="${i ? "Status" : "Category"}">${join(values, (s, j) => `<option value="${j ? esc(s) : ""}">${esc(s)}</option>`)}</select>`)}<button id="reset">Reset</button><output aria-live="polite"></output></div>`;
@@ -234,20 +243,21 @@ const edits = join(
       prio,
       `<div class="entry-top">${tag(timing, timing === "Now" ? "ok" : "")} ${tag(prio + " priority", prio === "High" ? "warn" : "")}<a class="anchor" href="#${id}" aria-label="Link to recommendation ${i + 1}">#${i + 1}</a></div>
 <h2>${esc(title)}</h2>${ext(site("content/" + path + "#L" + line), path + " · line " + line)}
-<p>${esc(desc)}</p><div class="proposal"><b>Proposed edit</b><p>${esc(proposal)}</p></div>${wrap(sourceLine(ids) + (n ? issue("2026", n) : "") + (topic ? link("./#topic-" + topic, "Community context") : ""))}`,
+<p>${esc(desc)}</p><div class="proposal"><b>How to revise it</b><p>${esc(proposal)}</p></div>${wrap(sourceLine(ids) + (n ? issue("2026", n) : "") + (topic ? link("./#topic-" + topic, "Why readers asked") : ""))}`,
     ),
 );
 page(
   "editorial",
   intro(
-    "For human review",
-    "Editorial recommendations",
-    `${editorial.length} proposed edits across ${new Set(editorial.map((e) => e[3])).size} pages. All ${Object.keys(a.pages).length} narrative pages were screened. These suggestions are separate from the Codex plan.`,
+    "For editors",
+    "Suggested edits to the 2026 guides",
+    `We checked ${Object.keys(a.pages).length} pages of FedRAMP guidance against the published rules and the draft. We suggest ${editorial.length} edits across ${new Set(editorial.map((e) => e[3])).size} pages. Follow a file link to read the original passage. All edits here are proposals.`,
   ) +
+    `<section><p><b>Now</b> covers problems readers face under v33. <b>With v34</b> means the edit depends on the draft becoming official. <b>Decision needed</b> means the rules team still has a question to settle. Start with high-priority items where readers could miss a deadline or follow the wrong rule.</p></section>` +
     controls(
-      ["All timing", "Now", "With v34", "Decision needed"],
+      ["When to edit", "Now", "With v34", "Decision needed"],
       ["All priorities", "High", "Medium"],
-      "Search pages, rules or proposals",
+      "Find a page, rule or phrase",
     ) +
     `<div class="edits">${edits}</div>`,
 );
@@ -285,7 +295,7 @@ for (const { name, sha, pin, pr, merged, state, ahead, behind } of a.branches) {
     row(
       id,
       "2026 / " + name,
-      `<p>Rules pin ${short(pin)}. ${merged ? "Merged " + date(merged) + ". The compare view counts commits from the earlier history." : state === "main" ? "Local source pin. CI synchronizes upstream rules main before building." : esc(ahead) + " ahead, " + esc(behind) + " behind."}</p>`,
+      `<p>This branch points to rules revision ${short(pin)}${pin === a.base ? " (v33)" : ""}. ${merged ? "The website team merged this work on " + date(merged) + ". GitHub still shows a separate branch because it compares the earlier commits." : state === "main" ? "The automated build also fetches the main branch of the rules repository. We checked the public download list to confirm what readers get." : "Compared with main, this branch has " + esc(ahead) + " commits of its own and lacks " + esc(behind) + " commits."}</p>`,
       ext(fed + "2026/tree/" + sha, short(sha)) +
         (pr ? ext(fed + "2026/pull/" + pr, "PR #" + pr) : ""),
       tag(state),
@@ -299,9 +309,9 @@ for (const [name, p] of Object.entries(a.profiles)) {
     "Changed",
     row(
       name,
-      name + " · " + p.from + " → " + p.to + " records",
-      `<p>${p.changed} shared records changed, including metadata. Added ${p.added.length}, removed ${p.removed.length}.</p><div class="refs">Added ${sourceLine(p.added.join(" "))}</div>`,
-      "Removed " + sourceLine(p.removed.join(" ")),
+      name.replace("rev5", "Rev5").replace("-", " Class "),
+      `<p>${p.from === p.to ? "Both versions have " + p.from + " records, but the list changed." : "This profile goes from " + p.from + " records in v33 to " + p.to + " in the draft."} The draft adds ${p.added.length} IDs and removes ${p.removed.length}. Edits to ${p.changed} records present in both versions include changes to links and history.</p><div class="refs">Added in v34 ${sourceLine(p.added.join(" "))}</div>`,
+      "Removed in v34 " + sourceLine(p.removed.join(" ")),
     ),
   );
 }
@@ -315,8 +325,12 @@ for (const [id, title, status, q, response, ids, links] of topics) {
       key,
       title,
       `<p>${esc(q)}</p>`,
-      link("./#topic-" + id, "Read response and " + links.length + " sources") +
-        sourceLine(ids),
+      link(
+        "./#topic-" + id,
+        "See our suggestion and " +
+          links.length +
+          (links.length === 1 ? " source" : " sources"),
+      ) + sourceLine(ids),
       tag(status),
     ),
   );
@@ -335,8 +349,10 @@ for (const [i, [category, s]] of log.entries()) {
     category,
     row(
       id,
-      "Draft " + category + " · " + (i + 1),
-      `<p>${esc(clean)}</p>`,
+      Object.entries(releaseHeadings).find(([start]) =>
+        s.startsWith(start),
+      )?.[1] ?? "Draft " + category + " change " + (i + 1),
+      `<p><b>Draft release notes (${esc(category)})</b></p><p>${esc(clean)}</p>`,
       ext(draft("CHANGELOG.yml"), "Source") +
         join(
           [
@@ -346,6 +362,116 @@ for (const [i, [category, s]] of log.entries()) {
         ),
     ),
   );
+}
+const fields = {
+  name: "name",
+  statement: "rule text",
+  force: "strength of the requirement",
+  affects: "who the rule covers",
+  alts: "alternative terms",
+  artifacts: "supporting evidence",
+  definition: "definition",
+  common: "treatment of common words",
+  designation: "rule label",
+  administrative_actions: "actions FedRAMP may take",
+  corrective_actions: "former field for corrective actions",
+  following_information: "information to provide",
+  guidance: "guidance",
+  ignore_in_terms: "old glossary filter",
+  do_not_link: "old link filter",
+  notes: "list of notes",
+  note: "single note",
+  notification: "notifications",
+  related: "links to other rules",
+  terms: "glossary links",
+  tag: "category",
+  term: "term",
+  schema: "file format",
+  timeframe_num: "duration",
+  timeframe_type: "unit of time",
+  updated: "edit history",
+  varies_by_class: "class exceptions",
+  short_name: "short name",
+  status: "status",
+  effective: "effective dates",
+  subsets: "groups of rules",
+  web_name: "website name",
+  purpose: "purpose",
+  "20x": "20x details",
+  rev5: "Rev5 details",
+  last_updated: "last update",
+  adopt_by: "release adoption date",
+  id: "identifier",
+};
+const describeFields = (list) =>
+  new Intl.ListFormat("en-US").format(list.map((k) => fields[k] ?? k));
+function explainRecord(c) {
+  if (!c)
+    return "We cite this record for context. Its own fields are the same in both versions.";
+  if (c.state === "Removed")
+    return ![
+      "AFC-FRP-COR",
+      "CCM-OCR-NRD",
+      "CCM-QTR-NRD",
+      "CDS-CSO-PUB",
+      "CDS-CSO-SVC",
+      "MKT-CSO-MLR",
+    ].includes(c.id)
+      ? "This ID no longer appears in the draft."
+      : c.id === "AFC-FRP-COR"
+        ? 'The draft replaces this ID with <a href="#AFC-FRP-AOR">Explain Administrative Actions</a>.'
+        : 'The draft folds this rule into the Marketplace listing. See <a href="#MKT-CSO-PMI">Public Marketplace Information</a> for the combined requirements.';
+  if (c.state === "Added") {
+    if (c.id === "MKT-CSO-PMI")
+      return 'This rule brings together five earlier entries about a provider’s public listing. <a href="./#change-marketplace">See what moved</a>.';
+    if (c.id === "AFC-FRP-AOR")
+      return 'This replaces <a href="#AFC-FRP-COR">Explain Corrective Actions</a>. It describes what FedRAMP will do if a recipient fails to act.';
+    if (["FRD-BAR", "FRD-DVR"].includes(c.id))
+      return 'This new definition explains a label that appears on individual rules. <a href="./#change-designations">Read what it means for evidence</a>.';
+    if (!c.id.startsWith("ECR-")) return "This ID first appears in the draft.";
+    return 'This is one of six new rules about deadlines and enforcement. <a href="./#change-enforcement">Compare the dates and conditions</a>.';
+  }
+  const label =
+    c.designation === "BAR"
+      ? "Basic Administrative Rule"
+      : c.designation === "DVR"
+        ? "Directly Verifiable Rule"
+        : "";
+  const sentences = [];
+  if (c.was)
+    sentences.push(
+      "The name in v33 was “" + esc(c.was) + ".” The rule keeps its ID.",
+    );
+  const has = (k) => c.fields.includes(k);
+  if (recordNotes[c.id]) sentences.push(esc(recordNotes[c.id]));
+  else if (has("administrative_actions"))
+    sentences.push(
+      "The draft calls these administrative actions. The text describing what FedRAMP can do stays the same.",
+    );
+  else if (has("common"))
+    sentences.push(
+      "The dictionary still includes this term. The site can use a single field to decide whether to link it automatically.",
+    );
+  else if (has("timeframe_num"))
+    sentences.push(
+      "Software can now read the duration directly. The rule already stated that time limit in words.",
+    );
+  else if (has("note") && has("notes"))
+    sentences.push(
+      "The same note now appears in a list so the file can accommodate more than one.",
+    );
+  if (label)
+    sentences.push(
+      "The draft classifies this as a " + label + " (" + c.designation + ").",
+    );
+  if (!sentences.length) {
+    if (c.fields.length === 1 && has("updated"))
+      return "Only the edit history changed within this record.";
+    if (c.fields.every((k) => ["related", "terms", "updated"].includes(k)))
+      return 'The wording stays the same. The draft updates the history and moves cross-references to a <a href="./#change-data">separate download</a>.';
+    return "The draft changes the " + esc(describeFields(c.fields)) + ".";
+  }
+  return sentences.join(" ");
 }
 for (const [id, path] of Object.entries(a.paths).sort()) {
   const c = a.changes.find((x) => x.id === id);
@@ -362,7 +488,7 @@ for (const [id, path] of Object.entries(a.paths).sort()) {
     );
   };
   const delta = c?.details
-    ? "<details><summary>Inspect changed values" +
+    ? "<details><summary>Compare the source text" +
       ic("down") +
       "</summary>" +
       join(
@@ -386,8 +512,8 @@ for (const [id, path] of Object.entries(a.paths).sort()) {
     label,
     row(
       id,
-      id + (c ? " · " + c.name : ""),
-      `<code>${esc(path)}</code>${delta}${c ? `<p>${c.was && label === "Changed" ? "Previously " + esc(c.was) + ". " : ""}${label === "Changed" ? "Fields" : "Record fields"} · ${esc(c.fields.join(", "))}${c.designation ? " · " + esc(c.designation) : ""}</p>` : ""}`,
+      id + (c && c.name !== id ? " · " + c.name : ""),
+      `<p>${explainRecord(c)}</p>${delta}<p>Location in the rules file</p><code>${esc(path)}</code>${c ? `<p>${label === "Changed" ? "Fields that changed" : "Fields in this record"}</p><code>${esc(c.fields.join(", "))}</code>` : ""}`,
       (label !== "Removed" ? linkTo("rules-tmp", a.draft) : "") +
         (label !== "Added" ? linkTo("rules", a.base) : "") +
         join(
@@ -410,8 +536,8 @@ for (const t of a.meta) {
     t.state,
     row(
       id,
-      t.id,
-      `<p>${esc(t.fields.join(", "))}</p>`,
+      t.name && t.name !== t.id ? t.id + " · " + t.name : t.id,
+      `<p>${t.state === "Added" ? "This new group includes" : "The draft changes the"} ${esc(describeFields(t.fields))}.</p><code>${esc(t.fields.join(", "))}</code>`,
       ext(draft("fedramp-consolidated-rules.json"), "Draft dataset"),
       tag(t.state),
     ),
@@ -423,8 +549,8 @@ add(
   "Added",
   row(
     "pilot",
-    "20xP4.v" + a.pilot.version + " · participant overlay",
-    `<p>Only for confirmed participants. 20x D and A-130 G. ${a.pilot.ids.length} overlay records, counted separately from consolidated changes.</p><p>${esc(a.pilot.ids.join(", "))}</p>`,
+    "20xP4.v" + a.pilot.version + " · Phase 4 pilot",
+    `<p>This separate file covers 20x Class D and A-130 G for confirmed participants. We excluded its ${a.pilot.ids.length} records from the comparison of the main rules.</p><p>${esc(a.pilot.ids.join(", "))}</p>`,
     ext(draft("20x-phase4-pilot-rules.json"), "Pilot source"),
   ),
 );
@@ -477,7 +603,7 @@ for (const [path, p] of Object.entries(a.pages)) {
     row(
       id,
       p.title,
-      `<p>${p.ids.length} distinct triplet IDs · ${p.forces} uppercase force words. ${p.flags.length ? "Absent from draft, including historical citations: " + esc(p.flags.map(([i, l]) => i + " L" + l).join(", ")) : ""}</p>`,
+      `<p>We found ${p.ids.length} distinct rule ${p.ids.length === 1 ? "ID" : "IDs"} and ${p.forces} ${p.forces === 1 ? "use" : "uses"} of capitalized words such as MUST or SHOULD.${p.flags.length ? " Check the following references against the date of the passage. The draft no longer includes " + esc(new Intl.ListFormat("en").format(p.flags.map(([i, l]) => i + " on line " + l))) + "." : ""}</p>`,
       ext(site("content/" + path), path) +
         join(
           editorial.filter((t) => t[3] === path),
@@ -486,19 +612,57 @@ for (const [path, p] of Object.entries(a.pages)) {
     ),
   );
 }
-const method = `<details class="surface method" id="method"><summary><strong>Method and coverage</strong>${ic("down")}</summary><div class="prose">
-<p>Reviewed ${date(a.reviewed)}. Compare ${ext(fed + "rules/tree/" + a.base, "CR26.v33")} to ${ext(fed + "rules-tmp/tree/" + a.draft, "rules-tmp main")}. The ${ext(fed + "rules-tmp/releases/tag/" + a.test.tag, "fork test release")} is older. The ${ext(manifest, "published manifest")} reported ${esc(a.live)}. The site revision is ${ext(fed + "2026/tree/" + a.site, short(a.site))}.</p>
-<p>${a.range.files.length} files and ${a.range.ahead} commits. Of the ${a.changes.length} record changes, ${a.changes.filter((c) => c.state === "Added").length} are additions, ${a.changes.filter((c) => c.state === "Removed").length} are removals and ${a.changes.filter((c) => c.state === "Changed").length} are edits. Record counts include changes to definitions, process rules, indicators and controls, including field and history changes. IDs added or removed count separately even for a rename. Parent metadata and pilot entries have separate lists. Unchanged records appear only when cited. Open and recently closed issues are reconciled against commits, changed source references and the changelog.</p>
-<p>Draft validation completed 29 checks on each input with zero findings. Offline runs used Bun 1.5.0, Python 3.15.3 and Zensical 0.1.8. ${link("plan.html#compatibility", "See build results")}</p>
-<p>FedRAMP MCP search since ${date(a.coverage.from)}. ${a.messages.length} records screened, including ${a.messages.filter((v) => v.source === "youtube").length} meeting exchanges. Top concerns use linked examples. Search includes replies and page headers, so counts do not represent independent questions. Verified resolved corrections were excluded by default. Imports are manual, keyword coverage is partial, and automated Q&amp;A detection can miss exchanges. Meeting dates here use upload dates. Transcript excerpts were checked, without independent video review.</p>
-<ul>${join(Object.entries(a.coverage.sources), ([k, v]) => `<li>${k} · ${esc(v.state)} · last complete ${esc(v.last_complete?.slice(0, 16).replace("T", " "))} UTC · ${v.gaps.length} reported gaps</li>`)}</ul>
-<p>All ${Object.keys(a.pages).length} narrative Markdown files were screened for identifiers, requirement language and related topics. Source flags are leads, especially in historical material. Editorial judgments and suggested changes are separate from the mechanical comparison. ${ext(repo, "Review workflow")}</p></div></details>`;
+const sourceNames = {
+  community: "Community discussions",
+  commentary: "Comments on the website",
+  vdr_discussions: "Vulnerability reporting discussions",
+  youtube: "Meeting questions and answers",
+};
+const method = `<details class="surface method" id="method"><summary><strong>How we checked the sources and what we could have missed</strong>${ic("down")}</summary><div class="prose">
+<h3>Which versions did we use?</h3>
+<p>On ${date(a.reviewed)}, ${ext(manifest, "FedRAMP’s download list")} identified ${esc(a.live)} as the published version. We compared ${ext(fed + "rules/tree/" + a.base, "that version’s rules")} with ${ext(fed + "rules-tmp/tree/" + a.draft, "the working draft in rules-tmp")}. The ${ext(fed + "rules-tmp/releases/tag/" + a.test.tag, "test download")} carries the v34 name but predates the last 17 commits we reviewed.</p>
+<h3>What counts as a change?</h3>
+<p>Across ${a.range.ahead} commits, ${a.range.files.length} files changed. We compared records by ID and found ${countRecords("Added")} new IDs, ${countRecords("Removed")} that disappeared and ${countRecords("Changed")} with different fields. A replacement ID counts twice, once for each version. For example, <a href="#AFC-FRP-COR">Explain Corrective Actions</a> became <a href="#AFC-FRP-AOR">Explain Administrative Actions</a>.</p>
+<p>Definitions, indicators, guidance, rules and even edits to links and history count. A whole group’s settings can also affect who sees an unchanged rule. We list these under <a href="?type=Metadata">Metadata</a>. Pilot entries have their own list. We show unchanged records only where another finding cites them.</p>
+<h3>How did we check the website?</h3>
+<p>The main draft file and the pilot file each passed 29 checks. To see whether the website could use the main draft, we tested ${ext(fed + "2026/tree/" + a.site, "the same website revision")} with the published rules and then the draft. We used Bun 1.5.0, Python 3.15.3 and Zensical 0.1.8 locally. ${link("plan.html#compatibility", "Read the results")}</p>
+<p>We followed issue references in the files, commits and changelog, then compared open and closed issues with the draft. We also screened all ${Object.keys(a.pages).length} hand-written Markdown pages for rule IDs, requirement language and related topics. The <a href="editorial.html">editorial review</a> explains which passages we recommend changing and why.</p>
+<h3>Whose questions did we find?</h3>
+<p>We searched the FedRAMP MCP server for items since ${date(a.coverage.from)}. The ${a.messages.length} results include replies, headings and ${a.messages.filter((v) => v.source === "youtube").length} meeting exchanges. They don’t represent ${a.messages.length} separate questions. The search normally excludes corrections already verified as resolved.</p>
+<p>The server relies on manual imports. Keyword searches and automated scans of meeting transcripts can miss questions. We checked transcript excerpts without reviewing the videos independently. Meeting links show upload dates. Here’s when the server last finished importing each source, in UTC.</p>
+<ul>${join(Object.entries(a.coverage.sources), ([k, v]) => `<li>${esc(sourceNames[k] ?? k)} (${a.messages.filter((m) => m.source === k).length} results) · ${esc(v.last_complete?.slice(0, 16).replace("T", " "))} · ${v.state === "ok" && !v.gaps.length ? "No gaps reported" : esc(v.state) + " · " + v.gaps.length + " gaps reported"}</li>`)}</ul>
+<p>${ext(repo, "Read the instructions for repeating this review")}</p></div></details>`;
+const groupIntro = {
+  Rules:
+    "These issues track proposed changes to the rules. A closed issue can still leave work for the website. Follow the short revision numbers to see the changes connected to each issue.",
+  Site: "These issues belong to the 2026 website. Each note describes what the site already does or where readers may have trouble.",
+  Branches:
+    "A branch is a separate line of work. We checked whether either visible branch of the website already included the proposed changes.",
+  Profiles:
+    "A profile lists rules for a provider’s certification type and class. Compare the IDs as well as the totals. In 20x Class A, four rules enter the list and four leave, so the total stays at 117.",
+  Community:
+    "Each question summarizes a discussion. Open the linked suggestion to see the original posts or meeting answers. Some replies clarify an issue that the written guidance still leaves open.",
+  Changelog:
+    "The headings summarize the draft release notes. The text below each heading comes from the changelog, with formatting and links simplified. Follow an ID to compare the underlying record.",
+  Records:
+    "Each entry describes one record in the consolidated rules. An edit might affect only its history or links. A removed ID can mean the subject moved to another rule. The source links let you compare the full text.",
+  Metadata:
+    "These settings describe a whole group of rules or the release itself. A change here can affect every rule in the group, even when the individual statements stay the same.",
+  Pilot:
+    "The Phase 4 pilot has separate rules. Only confirmed participants should use this file.",
+  Commits:
+    "These are the original descriptions of changes to the working draft, newest first. Each short identifier links to the exact changes in that commit.",
+  Files:
+    "These files differ between the published rules and the draft. For a removed file, the source link opens its version in v33.",
+  Narrative:
+    "We checked the hand-written pages for rule references and words that signal requirements. A flag means an ID is missing from v34. An old ID may still belong in a quotation or release history.",
+};
 page(
   "evidence",
   intro(
-    "Source index",
-    "Evidence explorer",
-    "Trace a finding to a rule, issue, commit, narrative page or community discussion.",
+    "Sources and comparisons",
+    "Check a finding",
+    'Search by topic or rule ID, or choose a category. Try <a href="?q=MKT-CSO-PMI">MKT-CSO-PMI</a> to follow the Marketplace proposal from the original issue to the draft.',
   ) +
     method +
     controls(
@@ -519,11 +683,11 @@ page(
         "Context",
         "Clarified in discussion",
       ],
-      "Search IDs, files or keywords",
+      "Find a rule, file or topic",
     ) +
     join(
       [...grouped],
       ([name, items]) =>
-        `<section class="e-group" id="group-${name}"><h2>${name} <span>${items.length}</span></h2><div class="surface">${items.join("")}</div></section>`,
+        `<section class="e-group" id="group-${name}"><h2>${name} <span>${items.length}</span></h2><p>${esc(groupIntro[name])}</p><div class="surface">${items.join("")}</div></section>`,
     ),
 );
